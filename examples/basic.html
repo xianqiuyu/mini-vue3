@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Vue3 - 基础示例</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+    .container {
+      border: 1px solid #e1e4e8;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    h1 { color: #42b883; }
+    button {
+      background: #42b883;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #369870;
+    }
+    .count {
+      font-size: 48px;
+      font-weight: bold;
+      color: #42b883;
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <!-- 在实际使用中，这里会引入打包后的 mini-vue3 -->
+  <script type="module">
+    /**
+     * Mini Vue3 基础使用示例
+     * 
+     * 这个示例展示了：
+     * 1. reactive - 创建响应式对象
+     * 2. ref - 创建响应式引用
+     * 3. computed - 计算属性
+     * 4. h - 创建虚拟节点
+     * 5. createApp - 创建应用
+     */
+
+    // 模拟导入（实际使用时从打包后的文件导入）
+    // import { createApp, ref, reactive, computed, h } from './dist/mini-vue.esm.js'
+
+    // 由于这是示例，我们直接定义组件结构
+    console.log('Mini Vue3 示例已加载');
+
+    // 示例组件定义（伪代码，展示 API 用法）
+    const Counter = {
+      setup() {
+        // 使用 ref 创建响应式数据
+        const count = { value: 0 };
+        
+        // 使用 computed 创建计算属性
+        const doubleCount = { value: 0 };
+
+        // 方法
+        const increment = () => {
+          count.value++;
+          doubleCount.value = count.value * 2;
+          render();
+        };
+
+        const decrement = () => {
+          count.value--;
+          doubleCount.value = count.value * 2;
+          render();
+        };
+
+        return {
+          count,
+          doubleCount,
+          increment,
+          decrement
+        };
+      }
+    };
+
+    // 简单的渲染实现（展示概念）
+    const state = Counter.setup();
+
+    function render() {
+      const app = document.getElementById('app');
+      app.innerHTML = `
+        <div class="container">
+          <h1>🎯 Mini Vue3 Counter</h1>
+          <p>这是一个使用 Mini Vue3 构建的计数器示例</p>
+          
+          <div class="count">${state.count.value}</div>
+          
+          <p>Double: ${state.doubleCount.value}</p>
+          
+          <button onclick="decrement()">-</button>
+          <button onclick="increment()">+</button>
+        </div>
+
+        <div class="container">
+          <h2>📚 使用方式</h2>
+          <pre><code>
+import { createApp, ref, computed, h } from 'mini-vue3'
+
+const App = {
+  setup() {
+    const count = ref(0)
+    const double = computed(() => count.value * 2)
+    
+    return { count, double }
+  },
+  render(ctx) {
+    return h('div', null, [
+      h('span', null, \`Count: \${ctx.count}\`),
+      h('span', null, \`Double: \${ctx.double}\`),
+      h('button', { onClick: () => ctx.count++ }, '+1')
+    ])
+  }
+}
+
+createApp(App).mount('#app')
+          </code></pre>
+        </div>
+      `;
+    }
+
+    // 暴露到全局
+    window.increment = state.increment;
+    window.decrement = state.decrement;
+
+    // 初始渲染
+    render();
+  </script>
+</body>
+</html>
